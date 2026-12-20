@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZENVORA</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090914;color:#fff;font-family:Arial,sans-serif;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.logo{font-size:25px;font-weight:bold;letter-spacing:2px;color:#a78bfa}
+.profile{background:#211b38;padding:12px;border-radius:50%}
+h1{font-size:25px;margin-bottom:10px}
+.subtitle{color:#9995ad;margin-bottom:22px}
+.search{width:100%;padding:16px;background:#171527;border:1px solid #302847;border-radius:14px;color:white;margin-bottom:25px;font-size:15px}
+.section-title{font-size:19px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.item{background:linear-gradient(145deg,#211b38,#151326);border:1px solid #302747;border-radius:17px;padding:17px 12px;min-height:115px;color:white;text-align:left;cursor:pointer}
+.item:active{transform:scale(.97)}
+.icon{font-size:27px;margin-bottom:12px}
+.item h3{font-size:14px;margin-bottom:6px}
+.item p{color:#9995ad;font-size:11px}
+#detail{display:none;background:#171527;border:1px solid #302747;border-radius:18px;padding:22px;margin-top:20px}
+.detail-icon{font-size:45px;margin-bottom:18px}
+#detail h2{margin-bottom:12px}
+#detail p{color:#aaa5bd;line-height:1.6;margin-bottom:20px}
+.back{padding:12px 18px;border:0;border-radius:12px;background:#8b5cf6;color:white;font-weight:bold}
+footer{text-align:center;color:#77718c;font-size:12px;margin-top:30px;padding-bottom:20px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ZENVORA</div>
+<div class="profile">👤</div>
+</header>
+
+<main id="home">
+<h1>Bir platformada hammasi.</h1>
+<p class="subtitle">One World. One Platform.</p>
+
+<input class="search" id="search" type="search"
+placeholder="🔍 Xizmat yoki modulni qidiring...">
+
+<h2 class="section-title">Barcha xizmatlar</h2>
+
+<div class="grid" id="grid">
+
+<button class="item" data-name="AI markazi">
+<div class="icon">🤖</div><h3>AI markazi</h3><p>Sun’iy intellekt</p>
+</button>
+
+<button class="item" data-name="Fayllar va hujjatlar">
+<div class="icon">📁</div><h3>Fayllar va hujjatlar</h3><p>Hujjatlar bilan ishlash</p>
+</button>
+
+<button class="item" data-name="Tarjimon">
+<div class="icon">🌐</div><h3>Tarjimon</h3><p>Ko‘p tilli tarjima</p>
+</button>
+
+<button class="item" data-name="Ta’lim">
+<div class="icon">🎓</div><h3>Ta’lim</h3><p>Bilim va rivojlanish</p>
+</button>
+
+<button class="item" data-name="Ish va kasb">
+<div class="icon">💼</div><h3>Ish va kasb</h3><p>Kasbiy imkoniyatlar</p>
+</button>
+
+<button class="item" data-name="Market">
+<div class="icon">🛒</div><h3>Market</h3><p>Savdo va xizmatlar</p>
+</button>
+
+<button class="item" data-name="SMM va kontent">
+<div class="icon">📱</div><h3>SMM va kontent</h3><p>Kontent yaratish</p>
+</button>
+
+<button class="item" data-name="Moliya">
+<div class="icon">💰</div><h3>Moliya</h3><p>Moliyaviy vositalar</p>
+</button>
+
+<button class="item" data-name="Kundalik yordamchi">
+<div class="icon">📅</div><h3>Kundalik yordamchi</h3><p>Reja va vazifalar</p>
+</button>
+
+<button class="item" data-name="Media markazi">
+<div class="icon">🎬</div><h3>Media markazi</h3><p>Media xizmatlari</p>
+</button>
+
+<button class="item" data-name="Hisobim">
+<div class="icon">👤</div><h3>Hisobim</h3><p>Shaxsiy profil</p>
+</button>
+
+<button class="item" data-name="Premium">
+<div class="icon">⭐</div><h3>Premium</h3><p>Maxsus imkoniyatlar</p>
+</button>
+
+<button class="item" data-name="Referal">
+<div class="icon">🎁</div><h3>Referal</h3><p>Do‘stlarni taklif qilish</p>
+</button>
+
+<button class="item" data-name="Admin panel">
+<div class="icon">🛠</div><h3>Admin panel</h3><p>Boshqaruv tizimi</p>
+</button>
+
+<button class="item" data-name="Yordam markazi">
+<div class="icon">❓</div><h3>Yordam markazi</h3><p>Yordam va qo‘llab-quvvatlash</p>
+</button>
+
+<button class="item" data-name="Xizmatlar bozori">
+<div class="icon">🏪</div><h3>Xizmatlar bozori</h3><p>Mutaxassislar xizmatlari</p>
+</button>
+
+</div>
+</main>
+
+<section id="detail">
+<div class="detail-icon" id="detailIcon">🤖</div>
+<h2 id="detailTitle">AI markazi</h2>
+<p id="detailText">Ushbu modul hozir ishlab chiqilmoqda.</p>
+<button class="back" onclick="goHome()">← Bosh sahifa</button>
+</section>
+
+<footer>
+ZENVORA © 2026<br>
+One World. One Platform.
+</footer>
+
+<script>
+const descriptions = {
+"AI markazi":"Sun’iy intellekt asosidagi xizmatlar markazi.",
+"Fayllar va hujjatlar":"Fayllar va hujjatlarni boshqarish xizmatlari.",
+"Tarjimon":"Turli tillar o‘rtasida tarjima xizmatlari.",
+"Ta’lim":"Ta’lim, bilim va rivojlanish platformasi.",
+"Ish va kasb":"Ish qidirish va kasbiy rivojlanish.",
+"Market":"Savdo va mahsulotlar platformasi.",
+"SMM va kontent":"Kontent yaratish va SMM vositalari.",
+"Moliya":"Moliyaviy hisob-kitob va vositalar.",
+"Kundalik yordamchi":"Kundalik vazifalar va rejalashtirish.",
+"Media markazi":"Media bilan ishlash xizmatlari.",
+"Hisobim":"Shaxsiy foydalanuvchi profili.",
+"Premium":"Premium imkoniyatlar.",
+"Referal":"Do‘stlarni taklif qilish tizimi.",
+"Admin panel":"Platformani boshqarish paneli.",
+"Yordam markazi":"Savollar va texnik yordam.",
+"Xizmatlar bozori":"Xizmat ko‘rsatuvchilar va mijozlar maydoni."
+};
+
+document.querySelectorAll(".item").forEach(button=>{
+button.addEventListener("click",()=>{
+const name=button.dataset.name;
+document.getElementById("home").style.display="none";
+document.getElementById("detail").style.display="block";
+document.getElementById("detailTitle").textContent=name;
+document.getElementById("detailText").textContent=
+descriptions[name]+" Ushbu modul hozir ishlab chiqilmoqda.";
+document.getElementById("detailIcon").textContent=
+button.querySelector(".icon").textContent;
+});
+});
+
+function goHome(){
+document.getElementById("detail").style.display="none";
+document.getElementById("home").style.display="block";
+}
+
+document.getElementById("search").addEventListener("input",function(){
+const query=this.value.toLowerCase();
+document.querySelectorAll(".item").forEach(button=>{button.classList.toggle("hidden",
+!button.dataset.name.toLowerCase().includes(query));
+});
+});
+</script>
+
+</body>
+</html>
+
