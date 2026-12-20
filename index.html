@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -128,7 +127,35 @@ ZENVORA © 2026<br>
 One World. One Platform.
 </footer>
 
-<script>
+function showHelpCenter() {
+    document.getElementById("detailTitle").textContent = "Yordam markazi";
+    document.getElementById("detailIcon").textContent = "❓";
+    document.getElementById("detailText").innerHTML = `
+        <h3>ZENVORA yordam markazi</h3>
+        <p>Platformadan foydalanish bo‘yicha yordam.</p>
+
+        <details>
+            <summary>ZENVORA nima?</summary>
+            <p>ZENVORA — turli xizmatlarni bitta platformada birlashtiruvchi loyiha.</p>
+        </details>
+
+        <details>
+            <summary>Qanday foydalanaman?</summary>
+            <p>Bosh sahifadan kerakli modulni tanlang.</p>
+        </details>
+
+        <details>
+            <summary>Modullar qachon ishlaydi?</summary>
+            <p>Modullar bosqichma-bosqich ishlab chiqilmoqda.</p>
+        </details>
+
+        <details>
+            <summary>Muammo yuz bersa nima qilaman?</summary>
+            <p>Yordam uchun administratorga murojaat qiling.</p>
+        </details>
+    `;
+}
+
 const descriptions = {
 "AI markazi":"Sun’iy intellekt asosidagi xizmatlar markazi.",
 "Fayllar va hujjatlar":"Fayllar va hujjatlarni boshqarish xizmatlari.",
@@ -151,6 +178,16 @@ const descriptions = {
 document.querySelectorAll(".item").forEach(button=>{
 button.addEventListener("click",()=>{
 const name=button.dataset.name;
+
+
+if (name === "Yordam markazi") {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("detail").style.display = "block";
+    showHelpCenter();
+    return;
+}
+
+
 document.getElementById("home").style.display="none";
 document.getElementById("detail").style.display="block";
 document.getElementById("detailTitle").textContent=name;
